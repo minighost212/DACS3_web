@@ -1,0 +1,226 @@
+.user-card {
+    background: #fff;
+    border: 1px solid #E6E9ED;
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Đảm bảo card luôn cao bằng nhau trong grid */
+    min-height: 280px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.user-card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.card-top {
+    text-align: center;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.message-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    animation: pulse 1.5s infinite;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+.role {
+    font-style: italic;
+    color: #73879C;
+    font-size: 0.85rem;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.card-body {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex: 1; /* Để phần body chiếm không gian còn lại */
+    overflow: hidden; /* Tránh text tràn ra ngoài */
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0; /* Quan trọng để text-overflow hoạt động trong flex */
+}
+
+.user-info h2 {
+    font-size: 1.25rem;
+    color: #73879C;
+    margin: 0 0 10px 0;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Cắt tên nếu quá dài */
+}
+
+.about {
+    font-size: 0.85rem;
+    color: #73879C;
+    margin-bottom: 15px;
+    word-break: break-all; /* Xuống dòng nếu email quá dài */
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Giới hạn 2 dòng cho email/about */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.contact {
+    font-size: 0.8rem;
+    color: #73879C;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.contact i {
+    width: 14px;
+    text-align: center;
+}
+
+.user-avatar {
+    flex-shrink: 0; /* Không cho ảnh bị bóp nhỏ */
+}
+
+.user-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+.card-footer {
+    border-top: 1px solid #E6E9ED;
+    padding-top: 15px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-card.blocked {
+    background-color: #f9f9f9;
+    border-color: #ffcccc;
+}
+
+.blocked-status {
+    color: #d9534f;
+    font-weight: bold;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-edit, .btn-block, .btn-delete {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: none;
+    background: #f8f9fa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.btn-edit { color: #337ab7; border: 1px solid #337ab7; }
+.btn-edit:hover { background: #337ab7; color: #fff; }
+
+.btn-block { color: #f0ad4e; border: 1px solid #f0ad4e; }
+.btn-block:hover { background: #f0ad4e; color: #fff; }
+
+.btn-delete { color: #d9534f; border: 1px solid #d9534f; }
+.btn-delete:hover { background: #d9534f; color: #fff; }
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-chat {
+    background: #1ABB9C;
+    color: #fff;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    position: relative;
+}
+
+.btn-chat.has-new {
+    background: #e74c3c;
+}
+
+.btn-chat .dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: #f1c40f;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+
+.btn-chat:hover {
+    background: #169f85;
+}
+
+.btn-profile {
+    background: #337ab7;
+    color: #fff;
+    border: none;
+    padding: 0 12px;
+    height: 34px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-profile:hover {
+    background: #286090;
+}

@@ -1,0 +1,93 @@
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #F7F7F7;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-body {
+  padding: 20px;
+}
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-title h1 {
+  font-size: 1.8rem;
+  color: #73879C;
+  margin: 0;
+  font-weight: 400;
+}
+
+.search-box {
+  display: flex;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.search-box input {
+  border: none;
+  padding: 8px 12px;
+  outline: none;
+  width: 200px;
+}
+
+.search-box button {
+  background: #fff;
+  border: none;
+  border-left: 1px solid #ccc;
+  padding: 0 15px;
+  color: #73879C;
+  cursor: pointer;
+}
+
+.alphabet-filter {
+  color: #73879C;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); /* Tăng min-width một chút để card thoải mái hơn */
+  gap: 25px;
+  margin-bottom: 30px;
+  align-items: stretch; /* Đảm bảo các card trong cùng một hàng cao bằng nhau */
+}
+
+.btn-refresh {
+  background: #1ABB9C;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0 auto;
+  display: block;
+}
+
+.loader {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #73879C;
+}
+
+.error-message {
+  color: #dc3545;
+  text-align: center;
+  margin-bottom: 1rem;
+}
